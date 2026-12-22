@@ -650,5 +650,5 @@ The topology was designed and implemented using Cisco Packet Tracer.
 
 
 
-!\[Network Topology Screen-shot](images/network-topology.png)
+!\[Network Topology Screen-shot] (images/network-topology.png)
 
