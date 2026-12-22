@@ -505,11 +505,8 @@ The following troubleshooting activities were performed:
 
 
 1. Examined the network topology to identify the physical connections.
-
 2. Checked router interface status using show ip interface brief.
-
 3. Compared the configured router sub-interfaces against the physical switch connections.
-
 4. Identified a mismatch between the Engineering switch connection and its router sub-interface.
 
 
@@ -567,13 +564,9 @@ The following troubleshooting activities were performed:
 
 
 1. Verified serial interface status using show ip interface brief.
-
 2. Examined routing information using show ip route.
-
 3. Inspected serial interface statistics and encapsulation.
-
 4. Used Packet Tracer Simulation Mode to investigate packet forwarding failures.
-
 5. Compared the configured WAN IP addresses against the VLSM addressing plan.
 
 
@@ -624,24 +617,38 @@ The project reinforced the importance of a structured troubleshooting process:
 
 
 1. Identify the symptoms.
-
 2. Examine the physical and logical topology.
-
 3. Verify interface status.
-
 4. Check IP addresses and subnet masks.
-
 5. Inspect routing tables.
-
 6. Trace packet behaviour.
-
 7. Identify the root cause.
-
 8. Apply the necessary correction.
-
 9. Retest connectivity.
 
 
 
 This approach helped resolve configuration issues without unnecessarily rebuilding the network.
+
+
+
+**Network Topology**
+
+The network topology consists of two enterprise locations, New York and Boston.
+
+Each location contains:
+
+* One Cisco 2811 router.
+* Two Cisco Catalyst 2960 switches.
+* Separate Sales and Engineering departmental networks.
+
+
+
+The two locations are connected using a point-to-point serial WAN connection.
+
+The topology was designed and implemented using Cisco Packet Tracer.
+
+
+
+images/network-topology.png
 
