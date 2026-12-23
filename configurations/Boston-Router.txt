@@ -1,0 +1,93 @@
+version 12.4
+service timestamps log datetime msec
+service timestamps debug datetime msec
+no service password-encryption
+!
+hostname Router
+!
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/0.30
+ description SALES-BOSTON
+ encapsulation dot1Q 30
+ ip address 200.15.10.81 255.255.255.240
+!
+interface FastEthernet0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface FastEthernet0/1.40
+ description ENGINEERING-BOSTON
+ encapsulation dot1Q 40
+ ip address 200.15.10.33 255.255.255.224
+!
+interface Serial0/3/0
+ ip address 200.15.10.98 255.255.255.252
+ clock rate 2000000
+!
+interface Serial0/3/1
+ no ip address
+ clock rate 2000000
+ shutdown
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+ip classless
+ip route 200.15.10.0 255.255.255.224 200.15.10.97 
+ip route 200.15.10.64 255.255.255.240 200.15.10.97 
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line aux 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
