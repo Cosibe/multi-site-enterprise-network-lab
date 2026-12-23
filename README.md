@@ -652,3 +652,143 @@ The topology was designed and implemented using Cisco Packet Tracer.
 
 ![Network Topology Screen-shot](images/network-topology.png)
 
+
+**Network Connectivity Verification**
+
+**Inter-Site Connectivity Test**
+A connectivity test was performed from a New York Sales computer to a Boston Engineering computer.
+The test was conducted using ICMP echo requests in Cisco Packet Tracer.
+
+**Test Details**
+
+|**Parameter**|**Value**|
+|-|-|
+|Source|New York Sales|
+|Destination|Boston Engineering|
+|Routing Method|Static Routing|
+|WAN Connection|Serial Point-to-point|
+|Test Result|Successful|
+
+The successful ICMP test confirmed that traffic could traverse the departmental VLAN, reach the local router, cross the WAN connection and reach the remote departmental network.
+
+Connectivity Evidence
+
+![Successful Ping from NY sales to Boston Engineering](images/NY-Sales-Boston-Engineering.png)
+
+Verification Summary
+
+The following connectivity tests were successfully completed:
+
+*New York Sales to New York Engineering.
+*Boston Sales to Boston Engineering.
+*New York router to Boston router.
+*New York Sales to Boston Engineering.
+*Inter-site communication between departmental networks.
+
+These results demonstrate that the configured VLANs, router sub-interfaces, WAN addressing and static routes support end-to-end communication.
+
+Routing Table Verification
+
+The routing tables of both routers were examined using the Cisco IOS show ip route command.
+
+The verification confirmed that each router maintained directly connected routes for its local departmental networks and the WAN connection.
+
+Static routes were also present, providing connectivity to the remote site's departmental networks.
+
+New York Routing Table
+
+![New York Routing Table](images/NY-Routing-Table.png)
+
+Boston Routing Table
+
+![Boston Routing Table](images/Boston-Routing-Table.png)
+
+**Routing Verification Results**
+
+|**Verification Item**|**New York**|**Boston**|
+|-|-|-|
+|Local departmental routes|Verified|Verified|
+|WAN Network route|Verified|Verified|
+|Static routes to remote networks|Verified|Verified|
+|Inter-site connectivity|Successful|Successful|
+
+The routing tables and connectivity tests confirmed that both routers had
+necessary routing information to support communication between New York and Boston.
+
+**Project Results and Lessons Learned**
+
+**Project Results**
+The New York–Boston Enterprise Network Lab was successfully designed, configured and tested using Cisco Packet Tracer.
+
+The project began as a Variable Length Subnet Masking (VLSM) exercise and was expanded into a functioning two-site enterprise network.
+
+The completed implementation consists of:
+*Two Cisco 2811 routers.
+*Four Cisco Catalyst 2960 switches.
+*Four departmental VLANs.
+*Five IPv4 subnets.
+*A point-to-point serial WAN connection.
+*Static routing between the two locations.
+
+**Technical Achievements**
+
+1. **IPv4 Addressing and VLSM**
+Designed five non-overlapping IPv4 subnets using VLSM, allocating address space according to departmental and WAN requirements.
+
+2. **VLAN Segmentation**
+Configured four departmental VLANs:
+*VLAN 10: New York Sales
+*VLAN 20: New York Engineering
+*VLAN 30: Boston Sales
+*VLAN 40: Boston Engineering
+Each departmental switch was configured with a dedicated VLAN and a trunk allowing only the VLAN required for its connection.
+
+3. **Inter-VLAN Routing**
+Implemented IEEE 802.1Q router sub-interfaces to provide Layer 3 connectivity between departmental networks at each location.
+
+4. **WAN Connectivity**
+Established a point-to-point serial WAN connection between New York and Boston using the 200.15.10.96/30 subnet.
+
+5. **Static Routing**
+Configured static routes on both routers to enable communication between the departmental networks at different locations.
+
+6. **Network Troubleshooting**
+Investigated and resolved configuration issues involving:
+*Incorrect router sub-interface assignments.
+*Incorrect WAN IPv4 addressing.
+*Failed ICMP connectivity.
+
+Troubleshooting involved examining interface status, routing tables and packet behaviour using Cisco Packet Tracer Simulation Mode.
+
+7. **Connectivity Verification**
+Successfully verified:
+*Departmental gateway connectivity.
+*Inter-VLAN communication.
+*Router-to-router WAN connectivity.
+*End-to-end communication between New York and Boston.
+
+**Lessons Learned**
+The project reinforced several important networking principles:
+*Accurate subnetting is essential for successful IP network design.
+*Physical interface connections must match their logical configurations.
+*An interface reporting up/up does not guarantee correct Layer 3 connectivity.
+*Static routes must reference the correct destination networks and next-hop addresses.
+*Restricting trunk ports to required VLANs improves traffic control and simplifies network administration.
+*Structured troubleshooting is more effective than making configuration changes without identifying the root cause.
+*Technical documentation and version control are important parts of maintaining a reproducible networking project.
+
+**Future Development**
+A future implementation is planned using GNS3 and OSPF dynamic routing.
+The objective is to recreate the topology, establish OSPF neighbour relationships and compare dynamic routing with the static routing approach used in this implementation.
+
+Additional security enhancements may include:
+*Access Control Lists (ACLs).
+*BPDU Guard on appropriate edge ports.
+*Port security.
+*Administratively disabling unused switch ports.
+
+These enhancements are proposed for future laboratory work and were not part of the completed implementation.
+
+**Conclusion**
+This project demonstrates practical experience in network design, IPv4 addressing, VLAN configuration, inter-VLAN routing, WAN connectivity, static routing and network troubleshooting.
+It also documents the process of developing a working network from an initial subnetting exercise and maintaining the resulting project using Git and GitHub.
